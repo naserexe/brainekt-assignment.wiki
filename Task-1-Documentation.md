@@ -16,7 +16,7 @@ It's a pricing calculator react app that will calculate the total price based on
 This application has two functionality
 1. User can select or remove website feature using checkbox or slider
 2. User can submit a form. After submitting the form an email will be sent to the user and save user data to a NoSQL database
-* Number-1 feature Implementation/Algorithm
+* Number-1 feature Implementation
    - Add new feature using **Checkbox**
      - `Step-1: IF newFeature already exists in the featureList array?`
      - `Step-2: IF exists THEN remove it from the list`
@@ -26,7 +26,7 @@ This application has two functionality
      - `Step-2: IF exists THEN update the value of that particular feature`
      - `Step-3: Remove older feature from featureList array`
      - `Step-4: ELSE add newFeature to the featureList array`
-* Number-2 feature Implementation/Algorithm
+* Number-2 feature Implementation
    - Sending Email to user's email
      - `Step-1: Store user form data to component level state`
      - `Step-2: Call sendEmail action with user form data`
