@@ -23,20 +23,50 @@ This is a simple Dashboard based on SHODAN REST API that shows some network or i
 
 ### Functionality Implementation
 This application just send some HTTP request on SHODAN REST API and get some data and render it to frontend
-* Sending request, getting data, and rendering methodology
+* Sending request, getting data, and rendering methodology / Managing state
    - When the dashboard loads every other component that is passed into the dashboard also load.
    - Every component has a `useEffect` hook that will run all the functions inside this hook when the component load and also it can trigger re-render based on the variable we put into the `useEffect` dependency array, if the variable value changes.
-   - Step-3: ELSE add newFeature to the featureList array
+   - Inside of that `useEffect` I call the respective redux action method
+   - Then that redux action will call an API function and then the API function sends an XHR/ HTTP request on the server. After that, it will return the response data to the redux action where it called from.
+   - Finally, action will be dispatch with action-type and data that needs to be changed or add to the respective reducer. Then the new data will be shown on those components using these reducer states.
 
-### Managing state in this application
-So, as I said I have used context API for managing state. All my context-related files are located in `/brainekt-assignment/task-1/client/src/context`<br>
-
-**Context directory structure** `/client/context`
- - costContext -> I'm going to use this context for managing cost state so name it costContext
-   - costContext.js -> In this file I initialize the context
-   - costReducer.js -> All the state manipulation logic goes here. Like in which action call which state it should change.
-   - costState.js -> All the actions method is located in this file. Those methods will dispatch an action to the reducer with data that need to be changed
- - types.js -> Actions/Dispatch types goes here. When an action is fired reducer will look for which type of action is this to decide which state should be changed
+## Directory structure
+`/brainekt-assignment/task-2`
+- public
+- src
+  - API
+    - axiosConfig.js
+    - ipInfoAPI.js
+    - utilityAPI
+  - components
+    - common
+      - ProgressBarCircle.js
+      - Title.js
+    - Dashboard
+      - Dashboard.js
+      - ListItems.js
+    - APIStatus.js
+    - DNSResolve.js
+    - DNSReverse.js
+    - HeaderInfo.js
+    - IpInfo.js
+  - redux
+    - actions
+      - ipAction.js
+      - utilityAction.js
+    - reducers
+      - index.js
+      - ipInfoReducer.js
+      - utilityReducer.js
+    - store.js
+    - types.js
+  - App.css
+  - App.js
+  - index.js
+  - .env
+  - package-lock.json
+  - package.json
+  - README.md 
 
 ### Components
 All my components files are located in `/brainekt-assignment/task-1/client/src/components`<br>
@@ -56,7 +86,7 @@ All my components files are located in `/brainekt-assignment/task-1/client/src/c
 ## Server/backend Description:
 We need this server for sending email and storing user data
 * Library/Package list
-   1. ExpressJS -> For creating a server that can accept the HTTP request and send response
+   1. ExpressJS -> For creating a server that can accept the HTTP request and send a response
    2. Nodemailer -> Sending email
    3. Mongoose -> For interacting with MongoDB database and define the schema
    4. Nodemon -> Continuously watching our server files for restarting the server on file changes
@@ -66,16 +96,7 @@ We need this server for sending email and storing user data
 **I already put the necessary environment variable in this project**
 * We need the following environment variable listed below
 ```
-PORT=5000
-NODE_ENV=
-MONGO_URI = 
-
-// Node Mailer
-SMTP_HOST=
-SMTP_EMAIL=
-SMTP_PASSWORD=
-FROM_EMAIL=
-FROM_NAME=
+REACT_APP_API_KEY=
 ```
 
 ### Server directory Structure
