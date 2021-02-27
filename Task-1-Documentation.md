@@ -12,7 +12,27 @@ It's a pricing calculator react app that will calculate the total price based on
 * The client is built with React.js
 * ContextAPI for managing state
 * Material-UI styled-components for designing UI
-### Let's talk about how I manage state in this application
+### Functionality Implementation
+This application has two functionality
+1. User can select or remove website feature using checkbox or slider
+2. User can submit a form. After submitting the form an email will be sent to the user and save user data to a NoSQL database
+* Number-1 feature Implementation/Algorithm
+   - Add new feature using **Checkbox**
+     - `Step-1: IF newFeature already exists in the featureList array?`
+     - `Step-2: IF exists THEN remove it from the list`
+     - `Step-3: ELSE add newFeature to the featureList array`
+   - Add new feature using **Slider**
+     - `Step-1: IF newFeature already exists in the featureList array?`
+     - `Step-2: IF exists THEN update the value of that particular feature`
+     - `Step-3: Remove older feature from featureList array`
+     - `Step-4: ELSE add newFeature to the featureList array`
+* Number-2 feature Implementation/Algorithm
+   - Sending Email to user's email
+     - `Step-1: Store user form data to component level state`
+     - `Step-2: Call sendEmail action with user form data`
+     - I will talk about this more later on the Backend section
+
+### Managing state in this application
 So, as I said I have used context API for managing state. All my context-related files are located in `/brainekt-assignment/task-1/client/src/context`<br>
 
 **Context directory structure** `/client/context`
@@ -23,4 +43,17 @@ So, as I said I have used context API for managing state. All my context-related
  - types.js -> Actions/Dispatch types goes here. When an action is fired reducer will look for which type of action is this to decide which state should be changed
 
 ### Components
-All my components files are located in `/client/src/components`
+All my components files are located in `/brainekt-assignment/task-1/client/src/components`<br>
+**Context directory structure** `../client/components`
+ - components
+   - Common -> Reusable components go here. We can use those reusable components to minimize, clean, and remove duplicates in our code. It also helps us to maintain the DRY (Don't Repeat Yourself) principle.
+     - CardLayout.js
+     - NumberSlider.js
+     - SliderComp.js
+     - CheckBox.js
+   - FeatureList -> Features components are located here, like Basic-feature, common-feature, login-system, payment, etc.
+   - Layout -> Layout component is like AppNavBar, Footer, Header, Dashboard, etc all those types of the file located in this directory
+     - AppNavBar.js -> I just only have one in this case
+   - Cost.js -> The cost component is the right side section of this app, where you can see your selected website feature name, cost, and total cost of your chosen feature-list
+   - UserForm.js -> It's a simple user form that has (name, email, phone) to send email to the user and save those data
+
