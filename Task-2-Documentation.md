@@ -30,7 +30,7 @@ This application just send some HTTP request on SHODAN REST API and get some dat
    - Then that redux action will call an API function and then the API function sends an XHR/ HTTP request on the server. After that, it will return the response data to the redux action where it is called from.
    - Finally, action will be dispatch with action-type and data that needs to be changed or add to the respective reducer. Then the new data will be shown on those components using these reducer states.
 
-## Redux directory structure
+### Redux directory structure
 `/brainekt-assignment/task-2/src/redux`
   - redux
     - actions -> Actions file go here
