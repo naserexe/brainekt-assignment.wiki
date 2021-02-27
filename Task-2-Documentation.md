@@ -30,7 +30,7 @@ This application just send some HTTP request on SHODAN REST API and get some dat
    - Then that redux action will call an API function and then the API function sends an XHR/ HTTP request on the server. After that, it will return the response data to the redux action where it is called from.
    - Finally, action will be dispatch with action-type and data that needs to be changed or add to the respective reducer. Then the new data will be shown on those components using these reducer states.
 
-### Redux directory structure
+### Redux folder structure
 `/brainekt-assignment/task-2/src/redux`
   - redux
     - actions -> Actions file go here
@@ -45,12 +45,12 @@ This application just send some HTTP request on SHODAN REST API and get some dat
 
 ### Components
 All my components files are located in `/brainekt-assignment/task-2/client/src/components`<br>
-**Context directory structure** `../src/components`
+**Context folder structure** `../src/components`
  - components
    - Common -> Reusable components go here. We can use those reusable components to minimize, clean, and remove duplicates in our code. It also helps us to maintain the DRY (Don't Repeat Yourself) principle.
      - ProgressBarCircle.js
      - Title.js
-   - Dashboard-> Dashboard related file go into this directory
+   - Dashboard-> Dashboard related file go into this folder
    - APIStatus.js -> This will render API status
    - DNSResolver.js -> It has a text filed, button, and typography. If you put a hostname and click resolve it will show you the IP of that hostname
    - DNSReverse.js -> Oposites of DNSResolver
