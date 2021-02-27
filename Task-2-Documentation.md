@@ -1,7 +1,7 @@
 # Welcome to the Task-2 Documentation
 
 ## Purpose of this project:
-This is a simple Dashboard based on SHODAN REST API that shows some network or internet-related information and functionality Like
+This is a simple Dashboard based on SHODAN REST API that shows some network or internet-related information and functionalities like below
 
 * Your IP information
 * Request header
