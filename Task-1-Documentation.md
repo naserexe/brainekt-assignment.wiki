@@ -57,3 +57,46 @@ All my components files are located in `/brainekt-assignment/task-1/client/src/c
    - Cost.js -> The cost component is the right side section of this app, where you can see your selected website feature name, cost, and total cost of your chosen feature-list
    - UserForm.js -> It's a simple user form that has (name, email, phone) to send email to the user and save those data
 
+## Server/backend Description:
+We need this server for sending email and storing user data
+* Library/Package list
+   1. ExpressJS -> For creating a server that can accept the HTTP request and send response
+   2. Nodemailer -> Sending email
+   3. Mongoose -> For interacting with MongoDB database and define the schema
+   4. Nodemon -> Continuously watching our server files for restarting the server on file changes
+   5. Concurrently -> Run both client/frontend and server/backend at the same time without extra command and terminal for front and backend
+
+### Environment variables
+**I already put the necessary environment variable in this project**
+* We need the following environment variable listed below
+```
+PORT=5000
+NODE_ENV=
+MONGO_URI = 
+
+// Node Mailer
+SMTP_HOST=
+SMTP_EMAIL=
+SMTP_PASSWORD=
+FROM_EMAIL=
+FROM_NAME=
+```
+
+### Server directory Structure
+`/brainekt-assignment/task-1`
+- client -> All the client-side code are in this directory
+- config -> Configuration files for this server are in this directory
+  - config.env -> this files holds all the environment variables
+  - db.json -> Database connection and configuration like connection string.
+- controllers
+  - emailSenderController.js -> This controller is responsible for sending email
+- models
+  - UserModel.js -> User Data model
+- routes
+  - emailSenderRoutes.js -> Email sending routes defination
+- utils -> Utility function goes in here, so this function can be import anywhere in this project and can be used
+  - sendEmail.js -> Utility function for sending email
+- package-lock.json
+- package.json -> Package list and npm script
+- README.md -> Details instruction on how to install and this project
+- server.js -> Main server file
