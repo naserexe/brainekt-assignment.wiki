@@ -1,7 +1,7 @@
 # Welcome to the Task-1 Documentation
 
 ## Purpose of this project:
-It's a pricing calculator react app that will calculate the total price based on the feature you select on this app. There is a bunch of website features listed on the app and you can choose them using the checkbox and slider. Also, there is a user form in the first section that any user can fill-up and submit, After submitting the form an email will be sent to that user and save the user data to the database.
+It's a pricing calculator react app that will calculate the total price based on the feature you select on this app. There is a bunch of website features listed on the app and you can choose from them using the checkbox and slider. Also, there is a user form in the first section that any user can fill-up and submit, After submitting the form an email will be sent to that user and save the user data to the database.
 
 ## Used Technology
 * React
