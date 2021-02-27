@@ -35,7 +35,7 @@ This application has two functionality
 ### Managing state in this application
 So, as I said I have used context API for managing state. All my context-related files are located in `/brainekt-assignment/task-1/client/src/context`<br>
 
-**Context directory structure** `/client/context`
+**Context folder structure** `/client/context`
  - costContext -> I'm going to use this context for managing cost state so name it costContext
    - costContext.js -> In this file I initialize the context
    - costReducer.js -> All the state manipulation logic goes here. Like in which action call which state it should change.
@@ -44,7 +44,7 @@ So, as I said I have used context API for managing state. All my context-related
 
 ### Components
 All my components files are located in `/brainekt-assignment/task-1/client/src/components`<br>
-**Context directory structure** `../client/components`
+**Context folder structure** `../client/components`
  - components
    - Common -> Reusable components go here. We can use those reusable components to minimize, clean, and remove duplicates in our code. It also helps us to maintain the DRY (Don't Repeat Yourself) principle.
      - CardLayout.js
@@ -52,10 +52,12 @@ All my components files are located in `/brainekt-assignment/task-1/client/src/c
      - SliderComp.js
      - CheckBox.js
    - FeatureList -> Features components are located here, like Basic-feature, common-feature, login-system, payment, etc.
-   - Layout -> Layout component is like AppNavBar, Footer, Header, Dashboard, etc all those types of the file located in this directory
+   - Layout -> Layout component is like AppNavBar, Footer, Header, Dashboard, etc all those types of the file located in this folder
      - AppNavBar.js -> I just only have one in this case
    - Cost.js -> The cost component is the right side section of this app, where you can see your selected website feature name, cost, and total cost of your chosen feature-list
-   - UserForm.js -> It's a simple user form that has (name, email, phone) to send email to the user and save those data
+   - UserForm.js -> It's a simple user form that has (name, email, phone) to send email to the user and save those data<br>
+
+**All components insert method title and values comes from `/task-1/client/src/featuersData.json` file**
 
 ## Server/backend Description:
 We need this server for sending email and storing user data
@@ -82,10 +84,10 @@ FROM_EMAIL=
 FROM_NAME=
 ```
 
-### Server directory Structure
+### Server folder Structure
 `/brainekt-assignment/task-1`
-- client -> All the client-side code are in this directory
-- config -> Configuration files for this server are in this directory
+- client -> All the client-side code are in this folder
+- config -> Configuration files for this server are in this folder
   - config.env -> this files holds all the environment variables
   - db.json -> Database connection and configuration like connection string.
 - controllers
